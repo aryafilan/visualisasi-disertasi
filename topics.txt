@@ -1,0 +1,29 @@
+lintasan|Kekuatan lintasan|Bagaimana menghitung kekuatan satu lintasan?|Pilih lintasan, lalu geser bobot sisi pertamanya.
+terkuat|Lintasan terkuat|Kapan lintasan yang lebih panjang justru lebih kuat?|Geser bobot ua₁ melewati ⅓ dan perhatikan lintasan yang mengambil alih.
+bebas|Lintasan bebas sisi|Bolehkah dua lintasan melewati titik yang sama?|Pilih dua lintasan. Bandingkan sisi yang digunakan masing-masing.
+keluarga|Kekuatan keluarga|Mengapa lintasan terlemah menentukan nilai keluarga?|Geser bobot ua₁ sampai kekuatan kedua lintasan sama.
+lambda|Kapasitas jaringan|Berapa lintasan bebas sisi yang dapat digunakan sekaligus?|Tambah satu lintasan setiap kali. Perhatikan sisi yang keluar dari u.
+nilai|Konektivitas multijalur|Bagaimana memilih keluarga terbaik berukuran k?|Ubah k dan bandingkan kekuatan minimum setiap keluarga.
+pasangan|Pasangan (b, c)|Dari mana nilai b dan c diperoleh?|Pilih keluarga yang memakai ua₁. Ubah x dan amati kapan nilai keluarga berhenti naik.
+respons|Fungsi respons|Bagaimana satu bobot mengubah konektivitas?|Geser x. Garis tipis menunjukkan kandidat dan garis tebal menunjukkan nilai terbesar.
+ruas|Titik patah|Di mana kurva berganti dari tetap menjadi naik?|Klik suatu ruas untuk melihat nilai di ujung kanannya.
+target|Bobot minimum|Berapa bobot terkecil agar Rₖ mencapai target?|Ubah target q. Bandingkan dengan kemampuan jaringan saat x = 1.
+rantai|Rantai siklus|Mengapa banyak ruas bisa berlipat dua?|Tambah satu segitiga dan amati banyak pilihan cabang.
+optimal|Keluarga optimal|Kapan dua keluarga sama-sama optimal?|Pilih 2/9, lalu turunkan sedikit. Periksa semua keluarga yang seri.
+kritis|Sisi kritis|Sisi mana yang segera mengubah hasil?|Pilih arah perubahan dan besaran yang diamati. Klik nama sisi untuk memeriksa akibatnya.
+interval|Interval kestabilan|Kapan keluarga pilihan tetap optimal?|Pilih keluarga. Pita hijau menunjukkan semua bobot yang membuatnya optimal.
+tabel|Wakil lintasan|Bisakah satu lintasan mewakili beberapa keluarga?|Pilih sisi. Klik satu pasangan untuk melihat lintasan dan pendamping terbaiknya.
+reduksi|Reduksi pasangan|Pasangan mana yang dapat dihapus tanpa mengubah nilai?|Bandingkan kurva asal dengan kurva hasil reduksi.
+hapus|Kehilangan informasi|Apa akibat membuang satu pasangan penting?|Pilih pasangan yang dihapus. Cari bagian kurva yang berubah.
+pembaruan|Pembaruan sisi kedua|Mengapa lintasan yang belum optimal perlu disimpan?|Bobot ua₁ tetap 0.1. Naikkan ua₄ dari 0.2 sampai 1 dan amati P₆.
+indeks|Indeks multijalur|Apa arti setiap suku pada indeks?|Geser bobot ua₁ dan bandingkan sumbangan setiap nilai Rₖ.
+turun|Penurunan indeks|Mengapa indeks bisa turun saat bobot naik?|Bandingkan x = ⅓ dengan x = 1. Perhatikan pertumbuhan penyebut R₁.
+maksimum|Maksimum indeks|Bobot mana yang memberi indeks terbesar?|Pilih sisi, lalu uji bobot di dalam dan di luar daerah maksimum.
+pilihan|Pemilihan sisi|Sisi mana yang dapat menaikkan indeks?|Klik nama sisi untuk melihat kenaikan terbaik dari keadaan awal.
+awal|Jaringan komunikasi|Apakah dua jalur memenuhi syarat layanan?|Bandingkan pasangan terbaik dengan pasangan yang wajib memuat lintasan terkuat.
+investasi|Prioritas perbaikan|Sisi mana yang dapat membawa R₂ ke 0.44?|Pilih sisi untuk melihat hasil ketika bobotnya dinaikkan sampai 1.
+ambang|Ambang layanan|Kapan dua lintasan mencapai kekuatan 0.44?|Naikkan ef dari 0.5. Bedakan awal kenaikan dengan saat target tercapai.
+layanan|Indeks dan layanan|Bobot ef mana yang terbaik setelah target terpenuhi?|Geser bobot pada daerah yang memenuhi syarat layanan.
+gangguan|Gangguan jaringan|Seberapa jauh bobot bd boleh turun?|Setelah ef menjadi 0.8, turunkan bd dari 0.9 sampai 0.5.
+pulih|Pemulihan layanan|Mana yang lebih baik diperkuat, bv atau cd?|Setelah bd turun ke 0.5, bandingkan dua perbaikan dengan bobot akhir sama.
+verifikasi|Pemeriksaan numerik|Apakah rumus dan definisi memberi nilai yang sama?|Uji setiap sisi, ukuran keluarga, dan 40 bobot untuk empat keadaan jaringan.

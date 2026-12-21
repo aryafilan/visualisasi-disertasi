@@ -1,0 +1,15 @@
+from pathlib import Path
+import json
+def read(s): return Path(s).read_text()
+pages=[s.split('|') for s in read('topics.txt').splitlines()]
+js='(function application(){\n"use strict";\nconst id=+document.body.dataset.page,pages='+json.dumps(pages,ensure_ascii=False)+',groups=["Dasar","RM1 · Respons","RM2 · Stabilitas","RM3 · Representasi","RM4 · Indeks","Studi kasus","Pemeriksaan"]\n'+read('engine.js')+read('ui.js')+'\n})();'
+Path('app.js').write_text(js)
+for i,p in enumerate([None]+pages):
+ file=f'{i:02}-{p[0]}.html' if i else 'index.html'
+ title=p[1] if i else 'Katalog'
+ tool='<button id="save" onclick="savePage()">Unduh HTML ↓</button>' if i else '<small id="count"></small>'
+ Path(file).write_text(f'''<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · Visualisasi Disertasi</title><style>{read("style.css")}</style></head>
+<body data-page="{i-1}"><header><nav><a href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#00776d"/><path d="M8 24L20 10L32 24L20 30Z" fill="none" stroke="#aff4d8" stroke-width="2"/><circle cx="8" cy="24" r="3" fill="white"/><circle cx="20" cy="10" r="4" fill="white"/><circle cx="32" cy="24" r="3" fill="white"/><circle cx="20" cy="30" r="3" fill="white"/></svg>Visualisasi Disertasi</a>{tool}</nav></header>
+<main id="main"></main><footer id="foot">Konektivitas multijalur · Graf fuzzy</footer><noscript>Aktifkan JavaScript untuk membuka visualisasi.</noscript>
+<script src="app.js"></script></body></html>''')
