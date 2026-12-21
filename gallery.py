@@ -1,8 +1,9 @@
 """Build the self-contained topic gallery. The SVGs illustrate concepts, not measured data."""
 from html import escape
+from pathlib import Path
 
 groups = ['Dasar','RM1','RM2','RM3','RM4','Studi kasus','Verifikasi']
-palette = [('00766c','d9f5ec'),('335ac0','e0ebff'),('aa4b16','ffead7'),('7141ba','eee5ff'),('a93163','ffe2ef'),('086888','d9f1fc'),('33683b','e3f5d7')]
+palette = [('1858c3','dcecff'),('335ac0','e0ebff'),('aa4b16','ffead7'),('7141ba','eee5ff'),('a93163','ffe2ef'),('086888','d9f1fc'),('1a498e','dfeaff')]
 
 def illustration(i):
     def path(d, color='currentColor', width=2.4, extra=''):
@@ -16,7 +17,7 @@ def illustration(i):
         for ids in faded.split():
             s+=path(route(ids),'currentColor',1.6,'opacity=".29"')
         for j,ids in enumerate(routes.split()):
-            s+=path(route(ids),['currentColor','#ef8740','#389ea4','#6679bf'][j%4],2.5)
+            s+=path(route(ids),['currentColor','#ef8740','#825bd4','#6679bf'][j%4],2.5)
         return s+''.join(dot(x,y,4.2,'#f68040') if j in special else dot(x,y) for j,(x,y) in enumerate(points))
     def curve(points,high,second='',band=''):
         x,y=high
@@ -38,7 +39,7 @@ def illustration(i):
     elif i in [22,23,26,27]:
         s=graph(web,{22:'0123 0673',23:'06543 54',26:'01273 27',27:'0123 06543'}[i],{22:(),23:(5,4),26:(2,7),27:(3,)}[i],faint)
         if i==26:s+=path('M47 14l10 10M57 14L47 24','#c13643',3)
-        if i==27:s+=path('M33 26l5 5L48 19','#00886a',3)
+        if i==27:s+=path('M33 26l5 5L48 19','#1c59c4',3)
     elif i==28:
         s=path('M14 15H35 M14 27H29 M14 39H35','currentColor',3)+dot(53,28,17)+path('M44 28l6 6 12-13','white',3.5)
     else:
@@ -61,11 +62,12 @@ def gallery(pages):
     for i,(slug,title,question,hint) in enumerate(pages):
         g=next(j for j,end in enumerate([6,11,14,18,22,28,29]) if i<end)
         color,bg=palette[g]
-        cards.append(f'''<a class="card" href="{i+1:02}-{slug}.html" data-group="{g}" title="{escape(question)}" style="--tone:#{color};--tint:#{bg}"><span class="art">{illustration(i)}</span><span class="text"><small>{i+1:02} &nbsp;·&nbsp; {groups[g]}</small><b>{escape(title)}</b></span></a>''')
+        label=escape(title).replace("(b, c)",Path("pair.mathml").read_text(encoding="utf8"))
+        cards.append(f'''<a class="card" href="{i+1:02}-{slug}.html" data-group="{g}" data-search="{escape(question)}" style="--tone:#{color};--tint:#{bg}"><span class="art">{illustration(i)}</span><span class="text"><small>{i+1:02} &nbsp;·&nbsp; {groups[g]}</small><b>{label}</b></span></a>''')
     filters=''.join(f'<button data-filter="{i-1}" aria-pressed="{str(i==0).lower()}">{s}</button>' for i,s in enumerate(['Semua']+groups))
     return '''<!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visualisasi Disertasi · Konektivitas multijalur</title><style>
-*{box-sizing:border-box}body{margin:0;color:#172e41;background:#f4f7fa;font:14px/1.35 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:#142c50;background:#f3f6fc;font:14px/1.35 "Segoe UI",system-ui,sans-serif}
 main,nav{width:min(1430px,95%);margin:auto}nav,.bar,.tabs,label,.card,.brand{display:flex;align-items:center}
 header{background:white;border-bottom:1px solid #dfe6ed}nav,.bar{justify-content:space-between;gap:12px}
 nav{height:56px}.brand{gap:10px}h1{font-size:16px;font-weight:700;letter-spacing:-.35px;margin:0}
@@ -73,8 +75,8 @@ nav{height:56px}.brand{gap:10px}h1{font-size:16px;font-weight:700;letter-spacing
 label{border:1px solid #dce3eb;background:#f7f9fb;border-radius:10px;padding:0 10px;gap:8px;color:#607489}
 input{font:inherit;font-size:13px;background:none;border:none;width:208px;padding:8px 0;outline:none}
 .bar{height:58px}.tabs{gap:4px;flex-wrap:wrap}button{border:0;background:none;color:#506176;cursor:pointer;font:600 13px "Segoe UI",system-ui;padding:7px 12px;border-radius:9px}
-button:hover{background:#e3ebf2}button[aria-pressed=true]{background:#163949;color:white}
-button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid #28a799;outline-offset:2px}
+button:hover{background:#e3ebf2}button[aria-pressed=true]{background:#205dcc;color:white}
+button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid #3671e8;outline-offset:2px}
 output{font-size:12px;color:#53677b;white-space:nowrap}
 #grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding-bottom:12px}
 .card{color:inherit;text-decoration:none;gap:11px;border:1px solid #dfe6ee;background:white;border-radius:14px;padding:9px;height:clamp(72px,calc((100dvh - 177px)/6),104px);box-shadow:0 2px 3px #233e5405;transition:box-shadow .16s,border-color .16s}
@@ -91,7 +93,7 @@ b{font-size:14px;line-height:1.22;letter-spacing:-.15px;font-weight:650}
 @media(max-width:670px){#grid{grid-template-columns:repeat(2,1fr);gap:7px}nav{height:auto;padding:10px 0;flex-wrap:wrap}label{flex:1}input{width:100%;min-width:115px}.card{height:82px;gap:6px;padding:6px;border-radius:11px}b{font-size:12px;overflow-wrap:anywhere}small{font-size:9px;letter-spacing:.1px}.tabs{gap:2px}button{padding:6px 8px;font-size:12px}.art{flex-basis:30%;height:75%}h1{font-size:14px}}
 @media(max-width:360px){#grid{grid-template-columns:1fr}.art{flex-basis:65px;height:100%}.card{height:64px}}
 </style></head><body>
-<header><nav><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#00776d"/><path d="M6 17L15 7L24 17L15 23Z" stroke="white" fill="none" stroke-width="1.6"/><g fill="white"><circle cx="6" cy="17" r="2.3"/><circle cx="15" cy="7" r="2.6"/><circle cx="24" cy="17" r="2.3"/><circle cx="15" cy="23" r="2.3"/></g></svg><h1>Visualisasi Disertasi</h1><span>Konektivitas multijalur max-product</span></div>
+<header><nav><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#205dcc"/><path d="M6 17L15 7L24 17L15 23Z" stroke="white" fill="none" stroke-width="1.6"/><g fill="white"><circle cx="6" cy="17" r="2.3"/><circle cx="15" cy="7" r="2.6"/><circle cx="24" cy="17" r="2.3"/><circle cx="15" cy="23" r="2.3"/></g></svg><h1>Visualisasi Disertasi</h1><span>Konektivitas multijalur max-product</span></div>
 <label><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input id="find" type="search" placeholder="Cari topik atau nomor…" aria-label="Cari visualisasi"></label></nav></header>
 <main><div class="bar"><div class="tabs" role="group" aria-label="Kelompok topik">'''+filters+'''</div><output>29 visualisasi</output></div><div id="grid">'''+''.join(cards)+'''</div><p id="empty" hidden>Topik tidak ditemukan. <button id="reset">Tampilkan semua</button></p></main>
 <script>
@@ -101,7 +103,7 @@ function draw(){
  let n=0,q=field.value.trim().toLowerCase()
  for(let b of tabs)b.setAttribute('aria-pressed',String(b.dataset.filter===active))
  for(let a of cards){
- a.hidden=(active!=='-1'&&a.dataset.group!==active)||!(a.textContent+' '+a.title+' '+a.getAttribute('href')).toLowerCase().includes(q)
+ a.hidden=(active!=='-1'&&a.dataset.group!==active)||!(a.textContent+' '+a.dataset.search+' '+a.getAttribute('href')).toLowerCase().includes(q)
  if(!a.hidden)n++
  }
  document.querySelector('output').textContent=n+' visualisasi'

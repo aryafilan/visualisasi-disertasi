@@ -6,7 +6,7 @@ for(let page=-1;page<29;page++){
  const elements={},nav={}
  const byId=id=>elements[id]??={innerHTML:'',value:''}
  const document={body:{dataset:{page}},getElementById:byId,querySelector:s=>s==='nav'?nav:null}
- vm.runInNewContext(js,{document,window:{}},{timeout:3000})
+ vm.runInNewContext(js,{katex:require("./katex.min.js"),document,window:{}},{timeout:3000})
  let html=byId('main').innerHTML
  for(const [id,el] of Object.entries(elements)){
   if(id!=='main'&&el.innerHTML)html=html.replace(new RegExp('(<[^>]+id="'+id+'"[^>]*>)'),m=>m+el.innerHTML)
@@ -14,4 +14,6 @@ for(let page=-1;page<29;page++){
  if(!html.includes(page<0?'class="card"':'class="result"'))throw Error('Empty page '+page)
  result.push([nav.innerHTML||'',html])
 }
+const pair=require('./katex.min.js').renderToString('(b,c)',{output:'mathml'})
+fs.writeFileSync('pair.mathml',pair)
 process.stdout.write(JSON.stringify(result))
