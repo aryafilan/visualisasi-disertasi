@@ -4,6 +4,10 @@ Konektivitas multilintasan **max-product** pada graf fuzzy. Setiap halaman memba
 
 [Unduh seluruh koleksi (ZIP)](https://github.com/aryafilan/visualisasi-disertasi/archive/refs/heads/main.zip), ekstrak, lalu buka **index.html** di Chrome atau Edge terbaru. Tidak memerlukan server, instalasi, atau koneksi internet. Gunakan tombol **Unduh HTML** untuk menyimpan satu halaman mandiri. Saat dibuka, halaman mandiri mulai dari keadaan awal.
 
+## Peta 64 visualisasi
+
+Buka [peta materi PAS Teori Graf Lanjut](AUDIT-PAS.md) untuk mencocokkan subbab dan nomor halaman. Katalog menyediakan pencarian dan filter. Halaman 30–64 melengkapi 29 halaman awal. Coba halaman 43 untuk membedakan pergantian keluarga dan titik patah, 46 untuk menguji kecukupan satu kurva, dan 58 untuk membandingkan kestabilan keluarga dengan ambang layanan.
+
 ## Rute presentasi
 
 - Dasar dan RM1 — 01 → 03 → 06 → 08. Bedakan lintasan terkuat dan keluarga terbaik.
@@ -26,4 +30,4 @@ Setiap HTML menyertakan KaTeX 0.16.6 secara lokal (lisensi MIT, lihat KATEX-LICE
 
 ## Pemeliharaan
 
-Ubah engine.js (perhitungan), ui.js (interaksi), topics.txt (katalog) atau style.css (tampilan). Jalankan `python3 build.py` dari direktori ini untuk menghasilkan app.js dan 30 halaman HTML. Jalankan `node test.js` dengan Node.js 22 atau lebih baru. Setiap halaman memuat sendiri gambar awal, gaya, dan JavaScript. Tidak perlu membawa app.js saat menyalin HTML. Pertahankan semua HTML dalam satu folder untuk navigasi antartopik. Gunakan ikon unduh untuk membuat salinan tanpa navigasi. Untuk membangun ulang dari sumber, gunakan Python 3.10+ dan Node.js 22+.
+Ubah engine.js (perhitungan), ui.js (interaksi), topics.txt (katalog) atau style.css (tampilan). Jalankan `python3 build.py` dari direktori ini untuk menghasilkan app.js dan 65 berkas HTML termasuk katalog. Halaman 30–64 memakai tambahan `additional.py`, `additional.js`, `additional.txt`, `defaults.js`, dan `more.css`. Jalankan `node test.js` dan `node test-additional.cjs` dengan Node.js 22 atau lebih baru. Setiap halaman memuat sendiri gambar awal, gaya, dan JavaScript. Tidak perlu membawa app.js saat menyalin HTML. Pertahankan semua HTML dalam satu folder untuk navigasi antartopik. Gunakan ikon unduh untuk membuat salinan tanpa navigasi. Untuk membangun ulang dari sumber, gunakan Python 3.10+ dan Node.js 22+.

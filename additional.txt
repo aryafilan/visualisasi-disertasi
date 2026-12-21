@@ -1,0 +1,35 @@
+keanggotaan|Keanggotaan graf fuzzy|Bobot sisi mana yang diizinkan?|Pilih derajat kedua titik dan geser bobot sisi di antaranya.
+minimum|Minimum dan produk|Apakah dua aturan memilih lintasan yang sama?|Bandingkan sisi terlemah dengan hasil kali seluruh bobot.
+logaritma|Transformasi logaritma|Mengapa lintasan terkuat menjadi yang terpendek?|Pilih lintasan dan lihat penjumlahan panjang sisinya.
+minimaks|Panjang terpanjang|Bagaimana memilih dua lintasan melalui panjang logaritmik?|Pilih keluarga dan bandingkan panjang terbesarnya dengan nilai terbaik.
+blok|Blok dan jembatan|Kapan satu jembatan membatasi seluruh jaringan?|Pindahkan jembatan ke dalam atau ke luar rantai dari u ke v.
+alur|Dari bobot ke keputusan|Apa yang diteruskan dari satu RM ke RM berikutnya?|Ubah satu bobot dan ikuti hasil yang dipakai pada setiap tahap.
+aliran|Augmentasi aliran|Bagaimana mencapai empat lintasan bebas sisi?|Tambah aliran satu unit per langkah. Sisi yang telah dipakai tidak tersedia lagi pada contoh ini.
+hapus-sisi|Arti konstanta A|Berapa kekuatan yang tersisa tanpa sisi pilihan?|Pilih sisi lalu bandingkan jaringan utuh dan jaringan setelah penghapusan.
+dominan|Dominasi pasangan|Kapan satu pasangan selalu mengungguli yang lain?|Pilih dua keluarga, lalu periksa kedua koordinat sebelum membandingkan kurva.
+batas-respons|Batas perubahan nilai|Seberapa besar kenaikan konektivitas yang mungkin?|Mulai dari bobot 0.1 dan naikkan bobot akhir.
+kaktus|Dua siklus berurutan|Apakah hasil kali yang sama menjamin minimum yang sama?|Bandingkan dua pembagian cabang ketika bobot mencapai 1.
+lemah|Himpunan sisi penentu|Apa akibat dua lintasan terlemah yang seri?|Bandingkan sisi yang menurunkan dan menaikkan nilai satu keluarga.
+theta|Ambang perubahan lokal|Sejauh mana prediksi lokal berlaku?|Ubah faktor pengali dan pantau batas yang berasal dari dua jenis pesaing.
+pergantian|Pergantian dan titik patah|Apakah perubahan kemiringan selalu mengganti keluarga?|Pilih titik peristiwa. Bandingkan keluarga sebelum, tepat di titik itu, dan sesudahnya.
+siklus-ganti|Pergantian pada kaktus|Bagaimana pertambahan siklus memengaruhi jumlah pergantian?|Pilih banyak siklus, lalu telusuri batas antarkeluarga pada konstruksi prima.
+satu-bobot|Informasi satu bobot|Cukupkah menyimpan semua pemenang awal?|Dua graf berbeda hanya pada bobot sisi dari $a_1$ ke w. Naikkan bobot dari 0.1.
+dua-bobot|Informasi satu kurva|Bisakah dua kurva identik memberi prediksi berbeda?|Ubah sisi kedua pada kedua graf dan bandingkan kembali seluruh kurva.
+tabel-dp|Tabel himpunan sisi|Bagaimana mengisi satu sel tabel konektivitas?|Pilih tahap, ukuran keluarga, dan himpunan sisi yang tersedia.
+ambang-lintasan|Graf kompatibilitas|Lintasan mana yang dapat membentuk keluarga optimal?|Geser bobot dan perhatikan lintasan yang lolos ambang serta pasangan bebas sisi.
+urutan|Keluarga ke-n|Bagaimana menemukan keluarga ketiga tanpa mendaftar semuanya?|Pilih nomor urut. Telusuri cabang tanpa lintasan terakhir terlebih dahulu.
+rasio|Batas indeks|Kapan indeks mencapai banyak lintasan bebas sisi?|Samakan kekuatan tiga lintasan secara bertahap.
+puncak|Titik peralihan indeks|Mengapa arah perubahan indeks dapat berbalik?|Bandingkan lintasan terkuat yang memakai dan menghindari sisi pilihan.
+batas-indeks|Batas perubahan indeks|Seberapa jauh indeks dapat bergeser?|Geser bobot akhir dan bandingkan perubahan aktual dengan batas teoretis.
+target-ganda|Beberapa target|Adakah satu bobot yang memenuhi semua target?|Pilih paket target dan ubah batas atas bobot yang diizinkan.
+langsung|Sisi langsung|Di posisi mana bobot sisi baru masuk ke urutan nilai?|Geser bobot sisi langsung dari u ke v. Perhatikan perpindahan barisnya.
+lengkap|Graf lengkap|Kapan lintasan dua sisi sudah cukup pada graf lengkap?|Ubah kekuatan hubungan antartitik perantara untuk menguji syarat teorema.
+pembagian|Pembagian tiga siklus|Bagaimana membagi cabang lemah agar kedua lintasan seimbang?|Uji empat pembagian yang berbeda hingga menemukan minimum terbesar.
+plateau|Puncak datar pada kaktus|Mengapa banyak bobot dapat memberi indeks maksimum yang sama?|Geser bobot di dalam dan di luar pita biru.
+stabil-kasus|Stabilitas layanan|Apakah mempertahankan keluarga sama dengan mempertahankan layanan?|Pilih sisi setelah penguatan ef. Bandingkan kedua interval pada satu skala.
+kritis-kasus|Perubahan sisi kritis|Sisi mana yang menjadi kritis setelah penguatan?|Bandingkan empat keadaan jaringan dan sorot sisi yang kritis terhadap penurunan.
+biaya-kasus|Kenaikan minimum|Setelah gangguan, sisi mana yang paling hemat diperbaiki?|Ubah target dan bandingkan kenaikan minimum dari bobot masing-masing sisi.
+uji-rm|Uji empat RM|Apakah hasil hitung langsung cocok dengan rumus?|Pilih satu RM dan jalankan pemeriksaan pada graf tujuh titik.
+indeks-lokal|Pengaruh lokal pada indeks|Kapan perubahan penyebut mengalahkan kenaikan pembilang?|Pilih sisi dan arah perubahan. Bandingkan prediksi lokal dengan perhitungan langsung.
+empat-himpunan|Empat jenis kekritisan|Bagaimana memperoleh semua sisi kritis tanpa mencoba setiap sisi?|Pilih jenis kekritisan. Lihat gabungan dan irisan sisi pada semua keluarga optimal.
+rekonstruksi|Membaca kembali pasangan|Bisakah pasangan minimal diperoleh dari kurva saja?|Pilih ukuran keluarga dan baca kemiringan serta tinggi ujung setiap ruas naik.

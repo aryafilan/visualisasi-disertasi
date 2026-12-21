@@ -6,6 +6,8 @@ groups = ['Dasar','RM1','RM2','RM3','RM4','Studi kasus','Verifikasi']
 palette = [('1858c3','dcecff'),('335ac0','e0ebff'),('aa4b16','ffead7'),('7141ba','eee5ff'),('a93163','ffe2ef'),('086888','d9f1fc'),('1a498e','dfeaff')]
 
 def illustration(i):
+    if i>=29:
+        i=[2,1,7,18,10,6,4,12,15,8,10,3,13,7,10,16,7,18,2,4,18,20,19,24,18,22,10,20,26,22,23,28,19,12,8][i-29]
     def path(d, color='currentColor', width=2.4, extra=''):
         return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" {extra}/>'
     def dot(x,y,r=3.3,c='currentColor'):
@@ -59,8 +61,8 @@ def illustration(i):
 
 def gallery(pages):
     cards=[]
-    for i,(slug,title,question,hint) in enumerate(pages):
-        g=next(j for j,end in enumerate([6,11,14,18,22,28,29]) if i<end)
+    for i,(slug,title,question,hint,*_) in enumerate(pages):
+        g=next(j for j,end in enumerate([6,11,14,18,22,28,29]) if i<end) if i<29 else pages[i][4]
         color,bg=palette[g]
         label=escape(title).replace("(b, c)",Path("pair.mathml").read_text(encoding="utf8"))
         cards.append(f'''<a class="card" href="{i+1:02}-{slug}.html" data-group="{g}" data-search="{escape(question)}" style="--tone:#{color};--tint:#{bg}"><span class="art">{illustration(i)}</span><span class="text"><small>{i+1:02} &nbsp;·&nbsp; {groups[g]}</small><b>{label}</b></span></a>''')
@@ -92,25 +94,32 @@ b{font-size:14px;line-height:1.22;letter-spacing:-.15px;font-weight:650}
 @media(max-width:900px){.brand span{display:none}#grid{grid-template-columns:repeat(3,1fr)}.bar{height:auto;padding:10px 0}output{display:none}}
 @media(max-width:670px){#grid{grid-template-columns:repeat(2,1fr);gap:7px}nav{height:auto;padding:10px 0;flex-wrap:wrap}label{flex:1}input{width:100%;min-width:115px}.card{height:82px;gap:6px;padding:6px;border-radius:11px}b{font-size:12px;overflow-wrap:anywhere}small{font-size:9px;letter-spacing:.1px}.tabs{gap:2px}button{padding:6px 8px;font-size:12px}.art{flex-basis:30%;height:75%}h1{font-size:14px}}
 @media(max-width:360px){#grid{grid-template-columns:1fr}.art{flex-basis:65px;height:100%}.card{height:64px}}
+.pager{display:flex;align-items:center;gap:6px;white-space:nowrap}.pager button{border:1px solid #c7d7ef;background:white;padding:3px 10px;color:#164da3;font-size:17px}.pager button:disabled{opacity:.38;cursor:default}.pager span{font-size:12px;color:#29426a}.bar{height:auto;min-height:57px;flex-wrap:wrap;padding:5px 0}@media(max-width:1100px){output{display:none}.bar{gap:4px}}@media(max-height:680px){.bar{min-height:45px}}@media(max-width:670px){.pager{width:100%;justify-content:center}}
 </style></head><body>
 <header><nav><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#205dcc"/><path d="M6 17L15 7L24 17L15 23Z" stroke="white" fill="none" stroke-width="1.6"/><g fill="white"><circle cx="6" cy="17" r="2.3"/><circle cx="15" cy="7" r="2.6"/><circle cx="24" cy="17" r="2.3"/><circle cx="15" cy="23" r="2.3"/></g></svg><h1>Visualisasi Disertasi</h1><span>Konektivitas multilintasan max-product</span></div>
 <label><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input id="find" type="search" placeholder="Cari topik atau nomor…" aria-label="Cari visualisasi"></label></nav></header>
-<main><div class="bar"><div class="tabs" role="group" aria-label="Kelompok topik">'''+filters+'''</div><output>29 visualisasi</output></div><div id="grid">'''+''.join(cards)+'''</div><p id="empty" hidden>Topik tidak ditemukan. <button id="reset">Tampilkan semua</button></p></main>
+<main><div class="bar"><div class="tabs" role="group" aria-label="Kelompok topik">'''+filters+'''</div><div class="pager"><output>64 visualisasi</output><button id="back" aria-label="Sebelumnya">‹</button><span id="counter"></span><button id="next" aria-label="Berikutnya">›</button></div></div><div id="grid">'''+''.join(cards)+'''</div><p id="empty" hidden>Topik tidak ditemukan. <button id="reset">Tampilkan semua</button></p></main>
 <script>
 const cards=[...document.querySelectorAll('.card')],tabs=[...document.querySelectorAll('[data-filter]')],field=document.querySelector('#find')
-let active='-1'
+let active='-1',page=location.hash==='#lanjutan'?1:location.hash==='#akhir'?2:0
+const back=document.querySelector('#back'),next=document.querySelector('#next')
+back.onclick=()=>{page--;draw()}
+next.onclick=()=>{page++;draw()}
 function draw(){
  let n=0,q=field.value.trim().toLowerCase()
  for(let b of tabs)b.setAttribute('aria-pressed',String(b.dataset.filter===active))
  for(let a of cards){
  a.hidden=(active!=='-1'&&a.dataset.group!==active)||!(a.textContent+' '+a.dataset.search+' '+a.getAttribute('href')).toLowerCase().includes(q)
- if(!a.hidden)n++
+ if(!a.hidden){a.hidden=Math.floor(n/29)!==page;n++}
  }
+ back.disabled=page===0
+ next.disabled=(page+1)*29>=n
+ document.querySelector('#counter').textContent=n?(page*29+1)+'–'+Math.min(n,(page+1)*29)+' / '+n:'0'
  document.querySelector('output').textContent=n+' visualisasi'
  document.querySelector('#empty').hidden=n>0
 }
-tabs.forEach(b=>b.onclick=()=>{active=b.dataset.filter;draw()})
-document.querySelector('#reset').onclick=()=>{active='-1';field.value='';draw();field.focus()}
-field.oninput=draw
+tabs.forEach(b=>b.onclick=()=>{page=0;active=b.dataset.filter;draw()})
+document.querySelector('#reset').onclick=()=>{page=0;active='-1';field.value='';draw();field.focus()}
+field.oninput=()=>{page=0;draw()}
 draw()
 </script></body></html>'''
