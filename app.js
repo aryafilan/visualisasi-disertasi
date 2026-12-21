@@ -107,6 +107,7 @@ const E=i=>sub(edges[i][0]+edges[i][1]),name=i=>real?P[i].vs.join(''):'P'+sub(i+
 if(id==17)W[0]=.1
 if(id==26||id==27)W[0]=.8
 if(id==27)W[11]=.5
+const setWeight=(i,x)=>{const w=W.slice();w[i]=x;return w}
 const initial={x:id==0?.7:id==11?2/9:id==17?.2:id==24?.5:id==25?.8:id==26?.9:id==27?.7:1/3,k:id==1?1:2,e:id==17?8:id==26?11:id==27?6:0,a:0,b:1,j:0,q:.25,r:3,dir:0,kind:0,done:false}
 let state={...initial}
 const icon=(title,d,action,link=false,extra='')=>`<${link?'a':'button'} class="icon" ${extra} ${link?'href':'onclick'}="${action}" title="${title}" aria-label="${title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></${link?'a':'button'}>`
@@ -121,15 +122,16 @@ const tools=[
  solo?'':icon(pages[id-1]?.[1]||'Daftar','M15 5l-7 7 7 7',url(id-1),true),
  solo?'':icon(pages[id+1]?.[1]||'Daftar','M9 5l7 7-7 7',url(id+1),true)
 ]
-document.querySelector('nav').innerHTML=tools.join('')
-main.innerHTML=`<div class="layout"><article><div id="visual"></div><div class="settings"><div id="opts" class="tools"></div><div id="control"></div></div></article><aside><div class="prompt"><h2>${question}</h2><p>${hint}</p></div><div id="answer" aria-live="polite"></div><div id="explain"></div></aside></div><dialog aria-label="Cara menghitung"><div class="row"><h2>${groups[group(id)]} · ${title}</h2>${icon('Tutup','M6 6l12 12M6 18L18 6',"document.querySelector('dialog').close()")}</div><p>${hint}</p><div id="method"></div></dialog>`
+const navigation=tools.join('')
+const layout=`<div class="layout"><article><div id="visual"></div><div class="settings"><div id="opts" class="tools"></div><div id="control"></div></div></article><aside><div class="prompt"><h2>${question}</h2><p>${hint}</p></div><div id="answer" aria-live="polite"></div><div id="explain"></div></aside></div><dialog aria-label="Cara menghitung"><div class="row"><h2>${groups[group(id)]} · ${title}</h2>${icon('Tutup','M6 6l12 12M6 18L18 6',"document.querySelector('dialog').close()")}</div><p>${hint}</p><div id="method"></div></dialog>`
+document.querySelector('nav').innerHTML=navigation
+main.innerHTML=layout
 window.savePage=()=>{
  const doc=document.documentElement.cloneNode(true)
  doc.querySelector('body').dataset.solo='1'
- doc.querySelector('main').innerHTML=''
- doc.querySelector('nav').innerHTML=''
+ doc.querySelector('dialog')?.removeAttribute('open')
  doc.querySelector('script').remove()
- const script=document.createElement('script');script.textContent='('+application.toString()+')()'
+ const script=document.querySelector('script').cloneNode(true)
  doc.querySelector('body').appendChild(script)
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html'}));a.download=url(id);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
@@ -174,7 +176,7 @@ function chart(lines,cuts,x,band=[],floor=0){
 function render(drag=false){
 
  const {e,k,a,b,j,q,r,kind,dir}=state
- let x=state.x,w=W.with(e,x),m=model(W,e,k),d=solve(w,k),g=d.opt[0],opts='',vis='',ctrl='',more='',method='',out=''
+ let x=state.x,w=setWeight(e,x),m=model(W,e,k),d=solve(w,k),g=d.opt[0],opts='',vis='',ctrl='',more='',method='',out=''
  const result=(name,value,desc)=>out=`<div class="result"><small>${name}</small><strong>${value}</strong><p>${desc}</p></div>`
  const bars=items=>items.map(([t,v,c],i)=>`<div class="row"><span>${t}</span><b>${num(v)}</b></div><div class="bar"><i style="width:${100*v}%;background:${c||colors[i%4]}"></i></div>`).join('')
  const list=rows=>`<div class="list">${rows.map(([t,v,code,on])=>`<${code?'button':'div'} class="line ${on?'active':''}" ${code?`onclick="${code}"`:''}><span>${t}</span><b>${v}</b></${code?'button':'div'}>`).join('')}</div>`
@@ -191,7 +193,7 @@ function render(drag=false){
  const response='A adalah nilai terbaik tanpa sisi terpilih, atau 0 jika tidak ada. Untuk keluarga yang memakai sisi itu, b adalah hasil kali bobot lain pada lintasan yang memuatnya. Nilai c adalah kekuatan terendah dari lintasan pendamping (1 jika k = 1). Ambil nilai terbesar antara A dan semua min(bx, c).'
  method='Untuk setiap keluarga berukuran k yang lintasannya bebas sisi, ambil kekuatan terkecil. Nilai terbesar di antara semua minimum tersebut adalah Rₖ. Semua keluarga yang mencapainya optimal.'
  if(id==0){
- let p=P[a],i=p.es[0],z=W.with(i,x),f=p.es.map(t=>z[t])
+ let p=P[a],i=p.es[0],z=setWeight(i,x),f=p.es.map(t=>z[t])
  opts=pathSelect('a');vis=graph(z,[a],i);ctrl=slider('x','Bobot '+E(i),.001,1,'any',[.2,.5,1])
  result('Kekuatan '+name(a),num(mul(f)),desc([a]))
  more='<h3>Kalikan sepanjang lintasan</h3>'+list(p.es.map((t,j)=>[E(t)+' · '+f.slice(0,j+1).map(num).join(' × '),num(mul(f.slice(0,j+1)))]))
@@ -269,7 +271,7 @@ function render(drag=false){
  opts=ks()
  const start=solve(W,k),rho=dir?1.0001:.9999
  let rows=W.map((v,i)=>{
- let after=solve(W.with(i,v*rho),k)
+ let after=solve(setWeight(i,v*rho),k)
  return {i,ok:!dir||v<1,after,hit:kind?JSON.stringify(start.opt)!=JSON.stringify(after.opt):!eq(start.r,after.r)}
  })
  vis=graph(W,[],e,rows.filter(t=>t.ok&&t.hit).map(t=>t.i))
@@ -327,7 +329,7 @@ function render(drag=false){
  }
  if(id==23){
  let rows=W.map((v,i)=>[i,model(W,i,2).at(1)]).sort((a,b)=>b[1]-a[1])
- vis=graph(W.with(e,1),solve(W.with(e,1),2).opt[0],e)
+ vis=graph(setWeight(e,1),solve(setWeight(e,1),2).opt[0],e)
  result('R₂ saat '+E(e)+' = 1',num(m.at(1)),m.at(1)>=.44?'Target tercapai.':'Di bawah 0.44.')
  more=list(rows.map(([i,v])=>[E(i),num(v),`change('e',${i})`,e==i]))
  method+=' Nilai R₂ tidak menurun ketika satu sisi diperkuat. Karena itu, uji setiap sisi pada batas atas 1.'
@@ -341,8 +343,8 @@ function render(drag=false){
  method=response
  }
  if(id==27){
- const side=j?5:6,z=solve(W.with(side,x),2)
- vis=graph(W.with(side,x),z.opt[0],side)
+ const side=j?5:6,z=solve(setWeight(side,x),2)
+ vis=graph(setWeight(side,x),z.opt[0],side)
  ctrl=`<div class="tools">${choice('j',0,'Perbaiki bv')+choice('j',1,'Perbaiki cd')}</div>`+slider('x','Bobot akhir',.5,1,'any',[.5,.7,1])
  result('R₂ · '+E(side),num(z.r),z.r>=.44-1e-10?'Target tercapai.':'Target belum tercapai.')
  more=bars([6,5].map(i=>[E(i),model(W,i,2).at(x)]))+'<p>Setiap percobaan berangkat dari ef = 0.8 dan bd = 0.5. Sisi lainnya di antara bv dan cd tetap berbobot 0.5.</p>'

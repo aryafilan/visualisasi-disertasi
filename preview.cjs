@@ -1,0 +1,17 @@
+// Render initial content at build time for static previews.
+const fs=require('node:fs'),vm=require('node:vm')
+const js=fs.readFileSync('app.js','utf8')
+const result=[]
+for(let page=-1;page<29;page++){
+ const elements={},nav={}
+ const byId=id=>elements[id]??={innerHTML:'',value:''}
+ const document={body:{dataset:{page}},getElementById:byId,querySelector:s=>s==='nav'?nav:null}
+ vm.runInNewContext(js,{document,window:{}},{timeout:3000})
+ let html=byId('main').innerHTML
+ for(const [id,el] of Object.entries(elements)){
+  if(id!=='main'&&el.innerHTML)html=html.replace(new RegExp('(<[^>]+id="'+id+'"[^>]*>)'),m=>m+el.innerHTML)
+ }
+ if(!html.includes(page<0?'class="card"':'class="result"'))throw Error('Empty page '+page)
+ result.push([nav.innerHTML||'',html])
+}
+process.stdout.write(JSON.stringify(result))

@@ -23,10 +23,10 @@ section h2{color:#00776d;padding:7px 0;font-size:14px}
 .card small{color:#607988;font-weight:400}.card span{margin-left:auto;color:#708794;font-size:18px}
 .layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(335px,1fr);gap:12px;margin:10px 0}
 article,aside{padding:14px;display:flex;flex-direction:column;gap:10px}
-article{height:calc(100dvh - 67px);min-height:415px}
-aside{max-height:calc(100dvh - 67px);min-height:415px;overflow:auto}
-#visual{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
-#visual svg{width:100%;min-height:0;flex:1;display:block}
+article{height:calc(100vh - 67px);height:calc(100dvh - 67px);min-height:415px}
+aside{max-height:calc(100vh - 67px);max-height:calc(100dvh - 67px);min-height:415px;overflow:auto}
+#visual{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px}
+#visual svg{width:100%;height:100%;min-height:0;display:block}
 .settings{display:grid;gap:8px;border-top:1px solid #e2eceb;padding-top:10px}
 #opts:empty,#control:empty,.settings:has(#opts:empty):has(#control:empty){display:none}
 #opts label{max-width:100%}.prompt p{margin-top:4px;font-size:13px}
@@ -47,11 +47,13 @@ article,aside{padding:10px;gap:7px}.line{font-size:13px;padding:4px}.result{padd
 @media(max-width:960px){#gallery{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){
 .layout{display:block;margin:6px 0}article,aside{height:auto;min-height:0;max-height:none;overflow:visible;padding:10px;gap:8px}
-aside{margin-top:6px}#visual svg{flex:none;height:auto;max-height:40dvh}
+aside{margin-top:6px}#visual{display:block}#visual svg{flex:none;height:auto;max-height:40dvh}
 #gallery{grid-template-columns:1fr}.card{height:38px}
-nav{height:auto;min-height:44px;gap:0}nav h1{font-size:14px}nav h1 small{display:none}
-.icon{width:31px;height:36px}.search input{width:100%}.search h1{flex-basis:100%}
+nav{height:auto;min-height:44px;gap:0}nav h1{font-size:14px;padding-left:5px}nav h1 small{display:none}
+.icon{width:30px;height:36px}.search input{width:100%}.search h1{flex-basis:100%}
 .legend{font-size:12px;gap:8px}.ctrl{gap:6px 10px}.ctrl .row{gap:5px}output{font-size:16px}
 .result{padding:9px}.result strong{font-size:20px}.settings{padding-top:7px}
 }
 @media(max-width:480px){#visual svg text{font-size:20px}#visual svg[viewBox="0 0 670 310"] text{font-size:14px}.tools{gap:4px}button,select{padding:6px 7px}}
+
+@media(max-width:360px){nav h1{font-size:12px}.icon{width:26px}.ctrl{display:block}.ctrl input{margin:4px 0}}

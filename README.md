@@ -22,4 +22,4 @@ JavaScript memakai bilangan titik mengambang dengan toleransi absolut 10⁻¹⁰
 
 ## Pemeliharaan
 
-Ubah engine.js (perhitungan), ui.js (interaksi), topics.txt (katalog) atau style.css (tampilan). Jalankan `python3 build.py` dari direktori ini untuk menghasilkan app.js dan 30 halaman HTML. Jalankan `node test.js` dengan Node.js 22 atau lebih baru. Saat menyalin katalog secara manual, sertakan app.js. Ekspor melalui tombol Unduh HTML sudah memuat seluruh dependensi.
+Ubah engine.js (perhitungan), ui.js (interaksi), topics.txt (katalog) atau style.css (tampilan). Jalankan `python3 build.py` dari direktori ini untuk menghasilkan app.js dan 30 halaman HTML. Jalankan `node test.js` dengan Node.js 22 atau lebih baru. Setiap halaman memuat sendiri gambar awal, gaya, dan JavaScript. Tidak perlu membawa app.js saat menyalin HTML. Pertahankan semua HTML dalam satu folder untuk navigasi antartopik. Gunakan ikon unduh untuk membuat salinan tanpa navigasi. Untuk membangun ulang dari sumber, gunakan Python 3.10+ dan Node.js 22+.
