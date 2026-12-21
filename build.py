@@ -5,7 +5,9 @@ pages=[s.split('|') for s in read('topics.txt').splitlines()]
 js='(function application(){\n"use strict";\nconst id=+document.body.dataset.page,pages='+json.dumps(pages,ensure_ascii=False)+',groups=["Dasar","RM1 · Respons","RM2 · Stabilitas","RM3 · Representasi","RM4 · Indeks","Studi kasus","Pemeriksaan"]\n'+read('engine.js')+read('ui.js')+'\n})();'
 Path('app.js').write_text(js,encoding='utf-8')
 previews=json.loads(subprocess.check_output(['node','preview.cjs']))
-for i,p in enumerate([None]+pages):
+from gallery import gallery
+Path('index.html').write_text(gallery(pages), encoding='utf-8', newline='\n')
+for i,p in enumerate(pages,1):
  file=f'{i:02}-{p[0]}.html' if i else 'index.html'
  title=p[1] if i else 'Katalog'
  tool='<small id="count"></small>' if not i else ''
