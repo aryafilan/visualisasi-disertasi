@@ -1,6 +1,6 @@
 # Visualisasi Disertasi
 
-Konektivitas multijalur **max-product** pada graf fuzzy. Setiap halaman membahas satu pertanyaan.
+Konektivitas multilintasan **max-product** pada graf fuzzy. Setiap halaman membahas satu pertanyaan.
 
 [Unduh seluruh koleksi (ZIP)](https://github.com/aryafilan/visualisasi-disertasi/archive/refs/heads/main.zip), ekstrak, lalu buka **index.html** di Chrome atau Edge terbaru. Tidak memerlukan server, instalasi, atau koneksi internet. Gunakan tombol **Unduh HTML** untuk menyimpan satu halaman mandiri. Saat dibuka, halaman mandiri mulai dari keadaan awal.
 

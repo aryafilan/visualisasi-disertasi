@@ -12,7 +12,7 @@ const btn=(t,code,on=false)=>`<button class="${on?'on':''}" onclick="${code}">${
 const legend=a=>`<div class="legend">${a.map(([t,c])=>`<b style="--c:${c}">${t}</b>`).join('')}</div>`
 const main=$('main')
 if(id<0){
- main.innerHTML='<div class="search"><h1>Konektivitas multijalur max-product</h1><input type="search" id="find" placeholder="Cari nomor, RM, atau topik…" aria-label="Cari visualisasi"></div><div id="gallery"></div>'
+ main.innerHTML='<div class="search"><h1>Konektivitas multilintasan max-product</h1><input type="search" id="find" placeholder="Cari nomor, RM, atau topik…" aria-label="Cari visualisasi"></div><div id="gallery"></div>'
  function draw(){
  const q=$('find').value.trim().toLowerCase()
  let n=0

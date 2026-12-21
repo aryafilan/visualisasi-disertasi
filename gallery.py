@@ -66,7 +66,7 @@ def gallery(pages):
         cards.append(f'''<a class="card" href="{i+1:02}-{slug}.html" data-group="{g}" data-search="{escape(question)}" style="--tone:#{color};--tint:#{bg}"><span class="art">{illustration(i)}</span><span class="text"><small>{i+1:02} &nbsp;·&nbsp; {groups[g]}</small><b>{label}</b></span></a>''')
     filters=''.join(f'<button data-filter="{i-1}" aria-pressed="{str(i==0).lower()}">{s}</button>' for i,s in enumerate(['Semua']+groups))
     return '''<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visualisasi Disertasi · Konektivitas multijalur</title><style>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visualisasi Disertasi · Konektivitas multilintasan</title><style>
 *{box-sizing:border-box}body{margin:0;color:#142c50;background:#f3f6fc;font:14px/1.35 "Segoe UI",system-ui,sans-serif}
 main,nav{width:min(1430px,95%);margin:auto}nav,.bar,.tabs,label,.card,.brand{display:flex;align-items:center}
 header{background:white;border-bottom:1px solid #dfe6ed}nav,.bar{justify-content:space-between;gap:12px}
@@ -93,7 +93,7 @@ b{font-size:14px;line-height:1.22;letter-spacing:-.15px;font-weight:650}
 @media(max-width:670px){#grid{grid-template-columns:repeat(2,1fr);gap:7px}nav{height:auto;padding:10px 0;flex-wrap:wrap}label{flex:1}input{width:100%;min-width:115px}.card{height:82px;gap:6px;padding:6px;border-radius:11px}b{font-size:12px;overflow-wrap:anywhere}small{font-size:9px;letter-spacing:.1px}.tabs{gap:2px}button{padding:6px 8px;font-size:12px}.art{flex-basis:30%;height:75%}h1{font-size:14px}}
 @media(max-width:360px){#grid{grid-template-columns:1fr}.art{flex-basis:65px;height:100%}.card{height:64px}}
 </style></head><body>
-<header><nav><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#205dcc"/><path d="M6 17L15 7L24 17L15 23Z" stroke="white" fill="none" stroke-width="1.6"/><g fill="white"><circle cx="6" cy="17" r="2.3"/><circle cx="15" cy="7" r="2.6"/><circle cx="24" cy="17" r="2.3"/><circle cx="15" cy="23" r="2.3"/></g></svg><h1>Visualisasi Disertasi</h1><span>Konektivitas multijalur max-product</span></div>
+<header><nav><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#205dcc"/><path d="M6 17L15 7L24 17L15 23Z" stroke="white" fill="none" stroke-width="1.6"/><g fill="white"><circle cx="6" cy="17" r="2.3"/><circle cx="15" cy="7" r="2.6"/><circle cx="24" cy="17" r="2.3"/><circle cx="15" cy="23" r="2.3"/></g></svg><h1>Visualisasi Disertasi</h1><span>Konektivitas multilintasan max-product</span></div>
 <label><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg><input id="find" type="search" placeholder="Cari topik atau nomor…" aria-label="Cari visualisasi"></label></nav></header>
 <main><div class="bar"><div class="tabs" role="group" aria-label="Kelompok topik">'''+filters+'''</div><output>29 visualisasi</output></div><div id="grid">'''+''.join(cards)+'''</div><p id="empty" hidden>Topik tidak ditemukan. <button id="reset">Tampilkan semua</button></p></main>
 <script>

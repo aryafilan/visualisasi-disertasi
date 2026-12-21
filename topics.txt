@@ -3,7 +3,7 @@ terkuat|Lintasan terkuat|Kapan lintasan yang lebih panjang justru lebih kuat?|Ge
 bebas|Lintasan bebas sisi|Bolehkah dua lintasan melewati titik yang sama?|Pilih dua lintasan. Bandingkan sisi yang digunakan masing-masing.
 keluarga|Kekuatan keluarga|Mengapa lintasan terlemah menentukan nilai keluarga?|Geser bobot ua₁ sampai kekuatan kedua lintasan sama.
 lambda|Kapasitas jaringan|Berapa lintasan bebas sisi yang dapat digunakan sekaligus?|Tambah satu lintasan setiap kali. Perhatikan sisi yang keluar dari u.
-nilai|Konektivitas multijalur|Bagaimana memilih keluarga terbaik berukuran k?|Ubah k dan bandingkan kekuatan minimum setiap keluarga.
+nilai|Konektivitas multilintasan|Bagaimana memilih keluarga terbaik berukuran k?|Ubah k dan bandingkan kekuatan minimum setiap keluarga.
 pasangan|Pasangan (b, c)|Dari mana nilai b dan c diperoleh?|Pilih keluarga yang memakai ua₁. Ubah x dan amati kapan nilai keluarga berhenti naik.
 respons|Fungsi respons|Bagaimana satu bobot mengubah konektivitas?|Geser x. Garis tipis menunjukkan kandidat dan garis tebal menunjukkan nilai terbesar.
 ruas|Titik patah|Di mana kurva berganti dari tetap menjadi naik?|Klik suatu ruas untuk melihat nilai di ujung kanannya.
@@ -16,7 +16,7 @@ tabel|Wakil lintasan|Bisakah satu lintasan mewakili beberapa keluarga?|Pilih sis
 reduksi|Reduksi pasangan|Pasangan mana yang dapat dihapus tanpa mengubah nilai?|Bandingkan kurva asal dengan kurva hasil reduksi.
 hapus|Kehilangan informasi|Apa akibat membuang satu pasangan penting?|Pilih pasangan yang dihapus. Cari bagian kurva yang berubah.
 pembaruan|Pembaruan sisi kedua|Mengapa lintasan yang belum optimal perlu disimpan?|Bobot ua₁ tetap 0.1. Naikkan ua₄ dari 0.2 sampai 1 dan amati P₆.
-indeks|Indeks multijalur|Apa arti setiap suku pada indeks?|Geser bobot ua₁ dan bandingkan sumbangan setiap nilai Rₖ.
+indeks|Indeks multilintasan|Apa arti setiap suku pada indeks?|Geser bobot ua₁ dan bandingkan sumbangan setiap nilai Rₖ.
 turun|Penurunan indeks|Mengapa indeks bisa turun saat bobot naik?|Bandingkan x = ⅓ dengan x = 1. Perhatikan pertumbuhan penyebut R₁.
 maksimum|Maksimum indeks|Bobot mana yang memberi indeks terbesar?|Pilih sisi, lalu uji bobot di dalam dan di luar daerah maksimum.
 pilihan|Pemilihan sisi|Sisi mana yang dapat menaikkan indeks?|Klik nama sisi untuk melihat kenaikan terbaik dari keadaan awal.
