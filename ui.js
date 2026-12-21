@@ -9,27 +9,22 @@ const btn=(t,code,on=false)=>`<button class="${on?'on':''}" onclick="${code}">${
 const legend=a=>`<div class="legend">${a.map(([t,c])=>`<b style="--c:${c}">${t}</b>`).join('')}</div>`
 const main=$('main')
 if(id<0){
- let filter=-1
- const art=svg(Array.from({length:6},(_,j)=>{
- const y=52+j*56,x=210+Math.sin(j*2)*68,c=['#4dc6ac','#89a9ff','#638496','#45677d','#f2a15a','#507e90'][j]
- return line(35,192,x,y,c,3)+line(x,y,395,192,c,3)+dot(x,y,13,c)+dot(x,y,5,ink)
- }).join('')+dot(35,192,18,'white')+dot(395,192,18,'white')+label(35,198,'u')+label(395,198,'v'),450,385,'Enam lintasan')
- main.innerHTML=`<div class="hero"><div class="tag">Visualisasi disertasi &nbsp; / &nbsp; Graf fuzzy</div><h1>Konektivitas multijalur<br>max-product</h1><p>Ikuti perjalanan dari kekuatan satu lintasan hingga keputusan memperbaiki jaringan. Setiap halaman membahas satu pertanyaan.</p><a class="btn" href="${url(0)}">Mulai dari dasar &nbsp; →</a>${art}</div><div class="row"><h2>Daftar visualisasi</h2><input type="search" id="find" placeholder="Cari topik atau nomor…" aria-label="Cari visualisasi"></div><div class="tools" style="margin-top:14px" id="filters"></div><div id="gallery"></div>`
+ main.innerHTML='<div class="search"><h1>Konektivitas multijalur max-product</h1><input type="search" id="find" placeholder="Cari nomor, RM, atau topik…" aria-label="Cari visualisasi"></div><div id="gallery"></div>'
  function draw(){
- $('filters').innerHTML=['Semua',...groups.map(g=>g.split(' ·')[0])].map((t,i)=>btn(t,`filterBy(${i-1})`,filter==i-1)).join('')
- let q=$('find').value.toLowerCase().trim(),n=0
- $('gallery').innerHTML=groups.map((g,j)=>{
- if(filter!=-1&&filter!=j)return ''
- let cards=pages.map(([slug,t,p],i)=>{
- if(group(i)!=j||!(pad(i)+' '+g+' '+t+' '+p+' '+slug).toLowerCase().includes(q))return ''
+ const q=$('find').value.trim().toLowerCase()
+ let n=0
+ const sections=groups.map((g,j)=>{
+ const cards=pages.map(([s,t,p],i)=>{
+ if(group(i)!=j||![pad(i),g,s,t,p].join(' ').toLowerCase().includes(q))return ''
  n++
- return `<a class="card" href="${url(i)}"><div class="row tag"><span>${pad(i)} &nbsp; / &nbsp; ${g.split(' ·')[0]}</span>↗</div><h3>${t}</h3><p>${p}</p></a>`
+ return `<a class="card" href="${url(i)}" title="${p}"><small>${pad(i)}</small>${t}<span>›</span></a>`
  }).join('')
- return cards?`<h2 class="section">${g}</h2><div class="grid">${cards}</div>`:''
- }).join('')||'<p class="section">Tidak ada hasil. Coba kata “bobot” atau pilih Semua.</p>'
+ return cards?`<section><h2>${g}</h2>${cards}</section>`:''
+ })
+ $('gallery').innerHTML=[[0,1],[2,3,4],[5,6]].map(a=>a.map(i=>sections[i]).join('')).filter(Boolean).map(s=>'<div>'+s+'</div>').join('')||'<p>Topik tidak ditemukan.</p>'
  $('count').textContent=n+' halaman'
  }
- window.filterBy=i=>{filter=i;draw()};$('find').oninput=draw;draw();return
+ $('find').oninput=draw;draw();return
 }
 const [slug,title,question,hint]=pages[id],real=id>=22,{nodes,edges,W,P,K,solve,model,index}=graphData(real)
 const E=i=>sub(edges[i][0]+edges[i][1]),name=i=>real?P[i].vs.join(''):'P'+sub(i+1),F=g=>g.map(name).join(' + '),R=k=>'R'+sub(k)
@@ -38,14 +33,25 @@ if(id==26||id==27)W[0]=.8
 if(id==27)W[11]=.5
 const initial={x:id==0?.7:id==11?2/9:id==17?.2:id==24?.5:id==25?.8:id==26?.9:id==27?.7:1/3,k:id==1?1:2,e:id==17?8:id==26?11:id==27?6:0,a:0,b:1,j:0,q:.25,r:3,dir:0,kind:0,done:false}
 let state={...initial}
-main.innerHTML=`<section class="intro"><div class="row"><a class="tag" href="index.html">← Daftar &nbsp; / &nbsp; ${groups[group(id)]} &nbsp; / &nbsp; ${pad(id)}</a><div class="tools">${btn('↺ Atur ulang','resetAll()')}${btn('Layar penuh','full()')}</div></div><h1>${question}</h1><p>${hint}</p></section><div class="layout"><article><div class="row"><h3>${title}</h3><span id="opts" class="tools"></span></div><div id="visual"></div><div id="control"></div></article><aside><div id="answer" aria-live="polite"></div><div id="explain"></div></aside></div><details><summary>Lihat cara menghitung</summary><div id="method"></div></details>`
-$('foot').innerHTML=`<a class="btn" href="${url(id-1)}">← ${pages[id-1]?.[1]||'Daftar'}</a><a class="btn primary" href="${url(id+1)}">${pages[id+1]?.[1]||'Kembali ke daftar'} →</a>`
-if(document.body.dataset.solo){$('foot').remove();document.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));$('save').remove()}
+const icon=(title,d,action,link=false,extra='')=>`<${link?'a':'button'} class="icon" ${extra} ${link?'href':'onclick'}="${action}" title="${title}" aria-label="${title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></${link?'a':'button'}>`
+const solo=document.body.dataset.solo
+const tools=[
+ solo?'':icon('Daftar visualisasi','M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z','index.html',true),
+ `<h1><small>${pad(id)}</small> ${title}</h1>`,
+ icon('Petunjuk dan cara menghitung','M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20 M12 11v6 M12 7v.5',"document.querySelector('dialog').showModal()"),
+ icon('Atur ulang','M3 4v6h6 M3 10a9 9 0 1 1 2 8','resetAll()'),
+ solo?'':icon('Unduh HTML mandiri','M12 3v12 M7 10l5 5 5-5 M4 16v4h16v-4','savePage()',false,'id="save"'),
+ icon('Layar penuh','M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5','full()'),
+ solo?'':icon(pages[id-1]?.[1]||'Daftar','M15 5l-7 7 7 7',url(id-1),true),
+ solo?'':icon(pages[id+1]?.[1]||'Daftar','M9 5l7 7-7 7',url(id+1),true)
+]
+document.querySelector('nav').innerHTML=tools.join('')
+main.innerHTML=`<div class="layout"><article><div id="visual"></div><div class="settings"><div id="opts" class="tools"></div><div id="control"></div></div></article><aside><div class="prompt"><h2>${question}</h2><p>${hint}</p></div><div id="answer" aria-live="polite"></div><div id="explain"></div></aside></div><dialog aria-label="Cara menghitung"><div class="row"><h2>${groups[group(id)]} · ${title}</h2>${icon('Tutup','M6 6l12 12M6 18L18 6',"document.querySelector('dialog').close()")}</div><p>${hint}</p><div id="method"></div></dialog>`
 window.savePage=()=>{
  const doc=document.documentElement.cloneNode(true)
  doc.querySelector('body').dataset.solo='1'
  doc.querySelector('main').innerHTML=''
- doc.querySelector('footer').innerHTML=''
+ doc.querySelector('nav').innerHTML=''
  doc.querySelector('script').remove()
  const script=document.createElement('script');script.textContent='('+application.toString()+')()'
  doc.querySelector('body').appendChild(script)
